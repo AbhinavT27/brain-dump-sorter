@@ -1,0 +1,110 @@
+{
+ "crisis": false,
+ "today": "2026-12-12",
+ "count": 9,
+ "urgent": [
+  1,
+  4
+ ],
+ "items": [
+  {
+   "id": 1,
+   "text": "apply to 5 internships this weekend",
+   "due": "2026-12-12",
+   "due_phrase": "this weekend",
+   "days_left": 0,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 2,
+   "text": "fix my resume first",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 3,
+   "text": "wash car",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 4,
+   "text": "return the shoes by monday",
+   "due": "2026-12-14",
+   "due_phrase": "by monday",
+   "days_left": 2,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 5,
+   "text": "finally learn to cook",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 6,
+   "text": "answer my RA's email about the room check",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 7,
+   "text": "I have 37 tabs open about mechanical keyboards",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 8,
+   "text": "buy a new keyboard maybe",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 9,
+   "text": "schedule a haircut",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  }
+ ]
+}

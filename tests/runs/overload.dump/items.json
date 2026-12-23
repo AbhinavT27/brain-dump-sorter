@@ -1,0 +1,126 @@
+{
+ "crisis": false,
+ "today": "2026-12-09",
+ "count": 10,
+ "urgent": [
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "items": [
+  {
+   "id": 1,
+   "text": "help",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 2,
+   "text": "everything is due tomorrow",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 3,
+   "text": "physics lab report due tomorrow 9am",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 4,
+   "text": "history essay due tomorrow at noon",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 5,
+   "text": "work shift tomorrow 2-8",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 6,
+   "text": "club treasurer report due tomorrow for the meeting",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 7,
+   "text": "need to pay rent tomorrow or it's late",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 8,
+   "text": "calc problem set (due tomorrow)",
+   "due": "2026-12-10",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 9,
+   "text": "I still have to do laundry",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 10,
+   "text": "call my dad back sometime",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  }
+ ]
+}

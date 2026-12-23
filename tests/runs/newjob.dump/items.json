@@ -1,0 +1,155 @@
+{
+ "crisis": false,
+ "today": "2026-12-13",
+ "count": 13,
+ "urgent": [
+  4,
+  6,
+  8
+ ],
+ "items": [
+  {
+   "id": 1,
+   "text": "finish onboarding modules for the new job (due wednesday)",
+   "due": "2026-12-16",
+   "due_phrase": "wednesday",
+   "days_left": 3,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 2,
+   "text": "set up direct deposit - HR said by friday",
+   "due": "2026-12-18",
+   "due_phrase": "by friday",
+   "days_left": 5,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 3,
+   "text": "dentist appointment?? (haven't been in 2 years)",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 4,
+   "text": "reply to Sam about the apartment viewing tomorrow at 6",
+   "due": "2026-12-14",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 5,
+   "text": "groceries",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 6,
+   "text": "pay credit card bill, due the 15th",
+   "due": "2026-12-15",
+   "due_phrase": "the 15th",
+   "days_left": 2,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 7,
+   "text": "start a side project at some point",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": true,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 8,
+   "text": "figure out what to wear on monday lol",
+   "due": "2026-12-14",
+   "due_phrase": "on monday",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 9,
+   "text": "I'm nervous I'll be the worst person on the team",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": true,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 10,
+   "text": "text the group chat about NYE plans",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 11,
+   "text": "cancel gym membership I never use",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 12,
+   "text": "read that book everyone keeps talking about someday",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": true,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 13,
+   "text": "set up direct deposit",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": 2
+  }
+ ]
+}

@@ -1,0 +1,254 @@
+{
+ "crisis": false,
+ "today": "2026-12-08",
+ "count": 22,
+ "urgent": [
+  3,
+  14,
+  20
+ ],
+ "items": [
+  {
+   "id": 1,
+   "text": "ok brain dump because I can't sleep",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 2,
+   "text": "my CS 161 project is due friday and I haven't started the parser",
+   "due": "2026-12-11",
+   "due_phrase": "friday",
+   "days_left": 3,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 3,
+   "text": "econ final is thursday at 8am and I haven't looked at chapters 9-12",
+   "due": "2026-12-10",
+   "due_phrase": "thursday",
+   "days_left": 2,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 4,
+   "text": "need to email professor Lin about the extension thing - I said I would last week",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 5,
+   "text": "laundry, I literally have no clean socks",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 6,
+   "text": "mom's birthday is dec 12 and I haven't gotten her anything",
+   "due": "2026-12-12",
+   "due_phrase": "dec 12",
+   "days_left": 4,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 7,
+   "text": "renew my parking permit before it expires end of month",
+   "due": "2026-12-31",
+   "due_phrase": "end of month",
+   "days_left": 23,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 8,
+   "text": "the sink is broken and I keep forgetting to tell the landlord",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 9,
+   "text": "what if I fail the econ final and lose my scholarship",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": true,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 10,
+   "text": "reply to the internship recruiter from Stripe?? (they emailed monday)",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 11,
+   "text": "I should really start going to the gym again",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": true,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 12,
+   "text": "learn guitar someday",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": true,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 13,
+   "text": "clean out my email inbox (4,000 unread lol)",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 14,
+   "text": "cancel the free trial of that streaming thing before it charges me on the 10th",
+   "due": "2026-12-10",
+   "due_phrase": "the 10th",
+   "days_left": 2,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 15,
+   "text": "buy a winter jacket",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 16,
+   "text": "return the amazon package (the wrong size hoodie) by sunday",
+   "due": "2026-12-13",
+   "due_phrase": "by sunday",
+   "days_left": 5,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 17,
+   "text": "call grandma",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 18,
+   "text": "group project for marketing (nobody has done anything and it's due next week)",
+   "due": "2026-12-15",
+   "due_phrase": "next week",
+   "days_left": 7,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 19,
+   "text": "need to email professor Lin about the extension",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": 4
+  },
+  {
+   "id": 20,
+   "text": "pick up prescription tomorrow",
+   "due": "2026-12-09",
+   "due_phrase": "tomorrow",
+   "days_left": 1,
+   "worry": false,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  },
+  {
+   "id": 21,
+   "text": "figure out winter break flights home",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": false,
+   "someday": false,
+   "vague": true,
+   "duplicate_of": null
+  },
+  {
+   "id": 22,
+   "text": "I feel like I'm behind on everything",
+   "due": null,
+   "due_phrase": null,
+   "days_left": null,
+   "worry": true,
+   "someday": false,
+   "vague": false,
+   "duplicate_of": null
+  }
+ ]
+}
