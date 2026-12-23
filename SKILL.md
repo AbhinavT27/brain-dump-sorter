@@ -1,6 +1,6 @@
 ---
 name: brain-dump-sorter
-description: Turns a messy brain dump (the 47 tabs open in your head) into Now, Next and Later, with a tiny first step for each Now item, a permission-to-drop list, and your next 10 minutes. Nothing you dumped gets lost: every item is numbered and accounted for. Use when someone pastes a chaotic to-do list, says they're overwhelmed or can't sleep because of everything they have to do, asks to prioritize or organize their tasks, or says "brain dump".
+description: "Turns a messy brain dump (the 47 tabs open in your head) into Now, Next and Later, with a tiny first step for each Now item, a permission-to-drop list, and your next 10 minutes. Nothing you dumped gets lost: every item is numbered and accounted for. Use when someone pastes a chaotic to-do list, says they're overwhelmed or can't sleep because of everything they have to do, asks to prioritize or organize their tasks, or says \"brain dump\"."
 ---
 
 # Brain Dump Sorter
@@ -71,6 +71,8 @@ python3 scripts/validate_sort.py answer.md --items .dump/items.json
 ```
 
 Fix any failure, then show the answer.
+
+Then save the sort into the files they keep: `python3 scripts/dump.py --answer answer.md` (rewrites `.dump/now.ics` and `.dump/items.csv` with your buckets and first steps). End the reply with one line: `📎 Saved: .dump/now.ics (Now items and dated items as calendar events) and .dump/items.csv (every numbered item with its bucket).`
 
 ## 4. Tone
 

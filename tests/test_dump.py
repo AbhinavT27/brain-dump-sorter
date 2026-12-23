@@ -1,4 +1,4 @@
-import json, subprocess, sys, unittest
+import csv, io, json, re, subprocess, sys, unittest
 from datetime import date
 from pathlib import Path
 
@@ -157,6 +157,12 @@ Open the rent portal.
             res = vs.run_checks(md, its)
             self.assertEqual([x for x in res if not x[1]], [], run)
 
+    def test_saved_line_is_allowed(self):
+        md = (ROOT / "tests" / "runs" / "demo.md").read_text()
+        its = json.loads((ROOT / "tests" / "runs" / "demo.dump" / "items.json").read_text())
+        md += "\n📎 Saved: .dump/now.ics (Now items and dated items as calendar events) and .dump/items.csv (every numbered item with its bucket).\n"
+        self.assertEqual([x for x in vs.run_checks(md, its) if not x[1]], [])
+
     def test_crisis_and_tiny_runs(self):
         crisis = (ROOT / "tests" / "runs" / "crisis.md").read_text()
         self.assertIn("988", crisis)
@@ -164,6 +170,100 @@ Open the rent portal.
         tiny = (ROOT / "tests" / "runs" / "tiny.md").read_text()
         self.assertLess(len(tiny.splitlines()), 6)
         self.assertIn("First step", tiny)
+
+
+class SkillFile(unittest.TestCase):
+    """The SKILL.md description has ': ' inside, so strict YAML (npx skills add) needs it quoted."""
+
+    def frontmatter(self):
+        text = (ROOT / "SKILL.md").read_text(encoding="utf-8")
+        self.assertTrue(text.startswith("---\n"), "SKILL.md must start with a --- frontmatter block")
+        block = text.split("---\n", 2)[1]
+        fields = {}
+        for line in block.splitlines():
+            if not line.strip():
+                continue
+            key, sep, value = line.partition(":")
+            self.assertTrue(sep and re.fullmatch(r"[a-z][a-z0-9_-]*", key), f"bad frontmatter line: {line[:60]}")
+            fields[key] = value.strip()
+        return block, fields
+
+    def test_description_is_quoted_and_parses(self):
+        block, fields = self.frontmatter()
+        self.assertEqual(fields.get("name"), "brain-dump-sorter")
+        desc = fields.get("description", "")
+        self.assertTrue(desc.startswith('"') and desc.endswith('"'), "description must be a double-quoted string")
+        value = json.loads(desc)  # a YAML double-quoted scalar with only \" escapes reads the same as JSON
+        self.assertIn(": ", value + ": ")  # still the real sentence
+        self.assertGreater(len(value), 100)
+        for k, v in fields.items():  # any other unquoted value must not hide a ': ' (strict YAML rejects it)
+            if not v.startswith(('"', "'")):
+                self.assertNotIn(": ", v, f"{k} needs quotes")
+        try:
+            import yaml  # optional: only if it happens to be installed
+        except ImportError:
+            return
+        data = yaml.safe_load(block)
+        self.assertEqual(data["description"], value)
+
+
+class Exports(unittest.TestCase):
+    def run_demo(self, tmp):
+        out = tmp / "items.json"
+        r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "dump.py"), "--demo", "--out", str(out)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        return r, json.loads(out.read_text())
+
+    def test_demo_writes_ics_and_csv(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            r, res = self.run_demo(tmp)
+            self.assertTrue(r.stdout.strip().splitlines()[-1].startswith("Export: "))
+            raw = (tmp / "now.ics").read_bytes()
+            self.assertTrue(raw.startswith(b"BEGIN:VCALENDAR\r\n") and raw.endswith(b"END:VCALENDAR\r\n"))
+            self.assertNotIn(b"\n", raw.replace(b"\r\n", b""))  # every line ends in CRLF
+            self.assertTrue(all(len(l) <= 75 for l in raw.split(b"\r\n")))
+            ics = raw.decode().replace("\r\n ", "")
+            self.assertIn("PRODID:-//AbhinavT27//brain-dump-sorter//EN", ics)
+            rows = list(csv.DictReader(io.StringIO((tmp / "items.csv").read_text(encoding="utf-8"))))
+            self.assertEqual(len(rows), res["count"])
+            for row, x in zip(rows, res["items"]):
+                self.assertEqual((int(row["number"]), row["item"], row["date"]), (x["id"], x["text"], x["due"] or ""))
+                self.assertIn(row["bucket"], {"Now", "Next", "Later", "Drop", "Not a task"})
+            now = [r_ for r_ in rows if r_["bucket"] == "Now"]
+            self.assertTrue(1 <= len(now) <= 3)
+            expected = [r_ for r_ in rows if r_["bucket"] != "Drop" and (r_["bucket"] == "Now" or r_["date"])]
+            self.assertEqual(ics.count("BEGIN:VEVENT"), len(expected))
+            self.assertEqual(ics.count("END:VEVENT"), len(expected))
+            self.assertIn("DTSTART;VALUE=DATE:20261210", ics)  # econ final, Thursday
+
+    def test_answer_sets_buckets_and_first_steps(self):
+        import shutil, tempfile
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            shutil.copy(ROOT / "tests" / "runs" / "demo.dump" / "items.json", tmp / "items.json")
+            r = subprocess.run([sys.executable, "-I", str(ROOT / "scripts" / "dump.py"), "--answer", str(ROOT / "tests" / "runs" / "demo.md"),
+                                "--out", str(tmp / "items.json")], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            rows = {int(x["number"]): x for x in csv.DictReader(io.StringIO((tmp / "items.csv").read_text(encoding="utf-8")))}
+            self.assertEqual(rows[20]["bucket"], "Now")
+            self.assertTrue(rows[20]["first_step"].startswith("Check the pharmacy"))
+            self.assertEqual(rows[4]["bucket"], "Next")
+            ics = (tmp / "now.ics").read_bytes().decode().replace("\r\n ", "")
+            self.assertIn("First step: Open the econ slides", ics.replace("\\,", ","))
+            self.assertEqual(ics.count("BEGIN:VEVENT"), len([x for x in rows.values() if x["bucket"] != "Drop" and (x["bucket"] == "Now" or x["date"])]))
+
+    def test_dates_come_from_today_not_the_clock(self):
+        a = dump.analyze("pay rent tomorrow\ncall mom", T)
+        import tempfile
+        with tempfile.TemporaryDirectory() as td:
+            ics, _ = dump.write_exports(a, td, dump.provisional_buckets(a))
+            text = ics.read_bytes().decode()
+        self.assertIn("DTSTART;VALUE=DATE:20261209", text)
+        self.assertIn("DTSTAMP:20261208T000000Z", text)
+        self.assertEqual(text.count("BEGIN:VEVENT"), 1)
 
 
 if __name__ == "__main__":

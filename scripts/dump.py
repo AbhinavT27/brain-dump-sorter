@@ -14,6 +14,9 @@ validator (scripts/validate_sort.py) checks that every item landed somewhere exa
 A line like "today: 2026-12-08" at the top of the dump sets the date used for deadlines.
 """
 import argparse
+import csv
+import datetime as _dt
+import hashlib
 import json
 import re
 import sys
@@ -175,6 +178,121 @@ def analyze(text, today):
     return {"crisis": False, "today": today.isoformat(), "count": len(items), "urgent": urgent, "items": items}
 
 
+
+
+# ---------- calendar (.ics) export: RFC 5545, stdlib only ----------
+
+def _ics_esc(s):
+    return str(s).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\r\n", "\n").replace("\n", "\\n")
+
+
+def _ics_fold(line):
+    """Fold lines longer than 75 octets (continuation lines start with one space)."""
+    if len(line.encode("utf-8")) <= 75:
+        return line
+    out, cur, size = [], "", 0
+    for ch in line:
+        n = len(ch.encode("utf-8"))
+        if size + n > (75 if not out else 74):
+            out.append(cur)
+            cur, size = "", 0
+        cur += ch
+        size += n
+    out.append(cur)
+    return "\r\n ".join(out)
+
+
+def write_ics(path, events, skill, stamp):
+    """events: [{summary, start (date or datetime), end?, description?, rrule?}]. stamp: the run's date (DTSTAMP)."""
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", f"PRODID:-//AbhinavT27//{skill}//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
+    for ev in events:
+        start = ev["start"]
+        key = f"{ev['summary']}|{start.isoformat()}|{ev.get('description', '')}"
+        lines += ["BEGIN:VEVENT", f"UID:{hashlib.sha1(key.encode('utf-8')).hexdigest()[:20]}@{skill}", f"DTSTAMP:{stamp:%Y%m%d}T000000Z"]
+        if isinstance(start, _dt.datetime):
+            end = ev.get("end") or start + timedelta(hours=1)
+            lines += [f"DTSTART:{start:%Y%m%dT%H%M%S}", f"DTEND:{end:%Y%m%dT%H%M%S}"]
+        else:
+            end = ev.get("end") or start + timedelta(days=1)
+            lines += [f"DTSTART;VALUE=DATE:{start:%Y%m%d}", f"DTEND;VALUE=DATE:{end:%Y%m%d}"]
+        lines.append("SUMMARY:" + _ics_esc(ev["summary"]))
+        if ev.get("description"):
+            lines.append("DESCRIPTION:" + _ics_esc(ev["description"]))
+        if ev.get("rrule"):
+            lines.append("RRULE:" + ev["rrule"])
+        lines.append("END:VEVENT")
+    lines.append("END:VCALENDAR")
+    Path(path).write_bytes(("\r\n".join(_ics_fold(l) for l in lines) + "\r\n").encode("utf-8"))
+    return Path(path)
+
+
+# ---------- exports: .dump/now.ics and .dump/items.csv ----------
+
+BUCKET_NAMES = {"now": "Now", "next": "Next", "later": "Later", "drop": "Drop", "not_task": "Not a task"}
+
+
+def provisional_buckets(res):
+    """A first sort by the SKILL.md rules, used until Claude's answer is fed back with --answer.
+    Repeats -> Drop, worries -> Not a task, due within 2 days -> Now (max 3, overflow to Next), within 7 -> Next, else Later."""
+    out = {}
+    urgent = sorted((x for x in res["items"] if x["days_left"] is not None and x["days_left"] <= 2
+                     and not x["duplicate_of"] and not x["worry"]), key=lambda x: (x["days_left"], x["id"]))
+    now_ids = {x["id"] for x in urgent[:3]}
+    for x in res["items"]:
+        if x["duplicate_of"]:
+            b = "drop"
+        elif x["worry"]:
+            b = "not_task"
+        elif x["id"] in now_ids:
+            b = "now"
+        elif x["days_left"] is not None and x["days_left"] <= 7:
+            b = "next"
+        else:
+            b = "later"
+        out[x["id"]] = (b, "")
+    return out
+
+
+def answer_buckets(answer_text):
+    """Buckets and first steps from Claude's sorted answer (the same parser the validator uses)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import validate_sort
+    out = {}
+    for bucket, entries in validate_sort.parse(answer_text).items():
+        if bucket not in BUCKET_NAMES:
+            continue
+        for e in entries:
+            m = re.search(r"First step[^:]*:\s*(.+)", e["text"])
+            step = m.group(1).strip() if m else ""
+            for i in e["ids"]:
+                out[i] = (bucket, step)
+    return out
+
+
+def write_exports(res, folder, buckets):
+    """-> (ics path, csv path). Now items and dated items go in the calendar (all-day); every item goes in the CSV."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    today = date.fromisoformat(res["today"])
+    rows, events = [], []
+    for x in res["items"]:
+        b, step = buckets.get(x["id"], ("later", ""))
+        rows.append({"number": x["id"], "item": x["text"], "bucket": BUCKET_NAMES[b], "first_step": step, "date": x["due"] or ""})
+        if b == "drop" or x["duplicate_of"]:
+            continue
+        if b == "now" or x["due"]:
+            when = date.fromisoformat(x["due"]) if x["due"] else today
+            desc = [f"Brain Dump Sorter item [{x['id']}] ({BUCKET_NAMES[b]})"] + ([f"First step: {step}"] if step else [])
+            events.append({"summary": ("Now: " if b == "now" else "") + x["text"], "start": when, "description": "\n".join(desc)})
+    ics = write_ics(folder / "now.ics", events, "brain-dump-sorter", today)
+    csv_path = folder / "items.csv"
+    with open(csv_path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["number", "item", "bucket", "first_step", "date"])
+        w.writeheader()
+        w.writerows(rows)
+    return ics, csv_path
+
+
 def read_today(text, override):
     if override:
         return date.fromisoformat(override)
@@ -188,7 +306,21 @@ def main(argv=None):
     ap.add_argument("--today")
     ap.add_argument("--out", default=".dump/items.json")
     ap.add_argument("--demo", action="store_true")
+    ap.add_argument("--answer", help="your sorted answer (answer.md): rewrite now.ics/items.csv with its buckets and first steps")
     a = ap.parse_args(argv)
+    if a.answer:
+        try:
+            res = json.loads(Path(a.out).read_text(encoding="utf-8"))
+            answer = Path(a.answer).read_text(encoding="utf-8")
+        except FileNotFoundError as e:
+            print(f"error: no file at {e.filename} (run dump.py on the dump first)", file=sys.stderr); return 2
+        if res.get("crisis"):
+            print("error: this dump stopped for safety; nothing to export", file=sys.stderr); return 2
+        buckets = provisional_buckets(res)
+        buckets.update(answer_buckets(answer))
+        ics, csv_path = write_exports(res, Path(a.out).parent, buckets)
+        print(f"Export: {ics}, {csv_path} (buckets and first steps from {a.answer})")
+        return 0
     try:
         if a.demo or not a.dump:
             text = (ROOT / "samples" / "finals-week.txt").read_text(encoding="utf-8")
@@ -221,6 +353,8 @@ def main(argv=None):
             tags.append(f"repeats [{x['duplicate_of']}]")
         print(f"[{x['id']}] {x['text']}" + (f"   <{', '.join(tags)}>" if tags else ""))
     print(f"Saved to {out}")
+    ics, csv_path = write_exports(res, out.parent, provisional_buckets(res))
+    print(f"Export: {ics}, {csv_path} (first sort by the rules; after you sort, run with --answer answer.md to save your buckets and first steps)")
     return 0
 
 

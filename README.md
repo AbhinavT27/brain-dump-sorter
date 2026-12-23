@@ -62,6 +62,7 @@ laundry. mom's birthday dec 12. cancel the free trial before the 10th. I feel be
 4. **🗑️ Permission to drop:** repeats and "someday" items you keep carrying, with a reason. Never a worry, a person or anything about health or money.
 5. **💭 Not a task:** worries and feelings, each with one kind, specific line.
 6. **✅ Your next 10 minutes:** one thing.
+7. **📎 Files you keep:** `.dump/now.ics` (Now items and anything with a date, as all-day calendar events) and `.dump/items.csv` (every numbered item with its bucket, first step and date).
 
 If more than 3 things are truly due in two days, it says so ("That's a scheduling problem, not a you problem") and suggests the one thing to ask for help with.
 
@@ -93,7 +94,8 @@ If a dump mentions wanting to hurt yourself or not wanting to be here, it stops 
 
 ```
 SKILL.md                       the skill (instructions Claude follows)
-scripts/dump.py                splits the dump into numbered items, reads deadlines, flags worries and repeats
+scripts/dump.py                splits the dump into numbered items, reads deadlines, flags worries and repeats;
+                               writes .dump/now.ics + .dump/items.csv (--answer answer.md saves your sorted buckets)
 scripts/validate_sort.py       checks an answer accounts for every item
 references/banned-phrases.md   phrases it never uses ("just do it", "no excuses", "lazy")
 samples/                       3 made-up dumps (finals week, new-job Sunday, a tiny one)
