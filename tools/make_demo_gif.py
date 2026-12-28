@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build assets/demo.gif from the real demo run (samples/finals-week.txt -> tests/runs/demo.md). Needs Pillow."""
+"""Build assets/demo.gif from the real demo runs: finals week (tests/runs/demo.md), then five days later with the
+first list saved (tests/runs/day2.md). Needs Pillow."""
 import re
 import textwrap
 from pathlib import Path
@@ -57,9 +58,16 @@ def main():
     nt = sec(run, "💭")
     frames.append(frame("22 in. 22 accounted for.", [(INK, False, l[2:]) for l in nt] + [(HEAD, True, "Your next 10 minutes")]
                         + [(ACC, True, l) for l in ten[:1]])); dur.append(6000)
+    again = (ROOT / "samples" / "finals-week-sunday.txt").read_text().splitlines()[1:]
+    run2 = (ROOT / "tests" / "runs" / "day2.md").read_text()
+    head = re.search(r"^\d+ new[^\n]*", run2, re.M).group(0)
+    frames.append(frame("Five days later: dump again", [(INK, False, l) for l in again])); dur.append(5000)
+    frames.append(frame("It remembers", [(ACC, True, head), (HEAD, True, "Done since last time")] + [(INK, False, l[2:]) for l in sec(run2, "🎉")]
+                        + [(HEAD, True, "Now")] + [(INK, True, l.strip()) for l in sec(run2, "🔥") if re.match(r"\s*\d\.", l)])); dur.append(7000)
     out = ROOT / "assets" / "demo.gif"
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=dur, loop=0, optimize=True)
     frames[1].save(ROOT / "assets" / "demo-now-frame.png")
+    frames[-1].save(ROOT / "assets" / "demo-remembers-frame.png")
     print(out, out.stat().st_size)
 
 

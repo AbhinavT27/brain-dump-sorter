@@ -1,7 +1,8 @@
-import csv, io, json, re, subprocess, sys, unittest
+import csv, io, json, os, re, subprocess, sys, tempfile, unittest
 from datetime import date
 from pathlib import Path
 
+os.environ["BRAIN_DUMP_HOME"] = tempfile.mkdtemp()  # tests never touch your real list
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import dump  # noqa: E402

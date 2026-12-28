@@ -1,0 +1,194 @@
+{
+ "version": 1,
+ "updated": "2026-12-08",
+ "open": [
+  {
+   "uid": "fe31894f37",
+   "text": "my CS 161 project is due Fri Dec 11 and I haven't started the parser",
+   "bucket": "next",
+   "due": "2026-12-11",
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 2
+  },
+  {
+   "uid": "239a6c265b",
+   "text": "econ final is Thu Dec 10 at 8am and I haven't looked at chapters 9-12",
+   "bucket": "now",
+   "due": "2026-12-10",
+   "first_step": "Open the econ slides to chapter 9 and read the first page.",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 3
+  },
+  {
+   "uid": "c1949182c2",
+   "text": "need to email professor Lin about the extension thing - I said I would last week",
+   "bucket": "next",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 4
+  },
+  {
+   "uid": "9d783e6543",
+   "text": "laundry, I literally have no clean socks",
+   "bucket": "next",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 5
+  },
+  {
+   "uid": "857a65bea4",
+   "text": "mom's birthday is dec 12 and I haven't gotten her anything",
+   "bucket": "next",
+   "due": "2026-12-12",
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 6
+  },
+  {
+   "uid": "e698e9d333",
+   "text": "renew my parking permit before it expires end of month",
+   "bucket": "later",
+   "due": "2026-12-31",
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 7
+  },
+  {
+   "uid": "65f8cb1c36",
+   "text": "the sink is broken and I keep forgetting to tell the landlord",
+   "bucket": "next",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 8
+  },
+  {
+   "uid": "129f0e6a94",
+   "text": "reply to the internship recruiter from Stripe?? (they emailed monday)",
+   "bucket": "next",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 10
+  },
+  {
+   "uid": "0015b3b21f",
+   "text": "I should really start going to the gym again",
+   "bucket": "later",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 11
+  },
+  {
+   "uid": "cbc309789e",
+   "text": "clean out my email inbox (4,000 unread lol)",
+   "bucket": "later",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 13
+  },
+  {
+   "uid": "8f53a7ac39",
+   "text": "cancel the free trial of that streaming thing before it charges me on the 10th",
+   "bucket": "now",
+   "due": "2026-12-10",
+   "first_step": "Open the streaming app's account page and find the cancel button.",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 14
+  },
+  {
+   "uid": "4a2af73c27",
+   "text": "buy a winter jacket",
+   "bucket": "later",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 15
+  },
+  {
+   "uid": "26d1650fdc",
+   "text": "return the amazon package (the wrong size hoodie) by Sun Dec 13",
+   "bucket": "next",
+   "due": "2026-12-13",
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 16
+  },
+  {
+   "uid": "31dc1f81f1",
+   "text": "call grandma",
+   "bucket": "later",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 17
+  },
+  {
+   "uid": "3095d5b8e4",
+   "text": "group project for marketing (nobody has done anything and it's due Tue Dec 15)",
+   "bucket": "next",
+   "due": "2026-12-15",
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 18
+  },
+  {
+   "uid": "525b2266b8",
+   "text": "pick up prescription Wed Dec 9",
+   "bucket": "now",
+   "due": "2026-12-09",
+   "first_step": "Check the pharmacy's hours and pick a time to go.",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 20
+  },
+  {
+   "uid": "77260cb62a",
+   "text": "figure out winter break flights home",
+   "bucket": "next",
+   "due": null,
+   "first_step": "",
+   "added": "2026-12-08",
+   "last_seen": "2026-12-08",
+   "times": 1,
+   "number": 21
+  }
+ ],
+ "done": []
+}
